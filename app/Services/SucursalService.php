@@ -12,7 +12,7 @@ class SucursalService
         private ClimaIntegration $climaIntegration,
     ) {}
 
-    public function getAll(string $search): array
+    public function getAll(?string $search = null)
     {
         $sucursales = $this->sucursalRepository->getAll($search);
 
@@ -26,10 +26,10 @@ class SucursalService
             $sucursal->viento      = $clima['viento'];
 
             return $sucursal;
-        })->toArray();
+        });
     }
 
-    public function getById(int $id): array
+    public function getById(int $id)
     {
         $sucursal = $this->sucursalRepository->findById($id);
 
@@ -41,18 +41,18 @@ class SucursalService
         $sucursal->temperatura = $clima['temperatura'];
         $sucursal->viento      = $clima['viento'];
 
-        return $sucursal->toArray();
+        return $sucursal;
     }
 
-    public function create(array $data): array
+    public function create(array $data)
     {
-        return $this->sucursalRepository->create($data)->toArray();
+        return $this->sucursalRepository->create($data);
     }
 
-    public function update(int $id, array $data): array
+    public function update(int $id, array $data)
     {
         $sucursal = $this->sucursalRepository->findById($id);
-        return $this->sucursalRepository->update($sucursal, $data)->toArray();
+        return $this->sucursalRepository->update($sucursal, $data);
     }
 
     public function delete(int $id): void

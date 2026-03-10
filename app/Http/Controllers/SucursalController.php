@@ -21,7 +21,7 @@ class SucursalController extends Controller
         $sucursales = $this->sucursalService->getAll($search);
 
         return response()->json([
-            'data'    => $sucursales,
+            'data'    => SucursalResource::collection($sucursales),
             'message' => 'Sucursales obtenidas correctamente',
             'status'  => 200,
         ]);
@@ -32,7 +32,7 @@ class SucursalController extends Controller
         $sucursal = $this->sucursalService->getById($id);
 
         return response()->json([
-            'data'    => $sucursal,
+            'data'    => new SucursalResource($sucursal),
             'message' => 'Sucursal obtenida correctamente',
             'status'  => 200,
         ]);
@@ -43,7 +43,7 @@ class SucursalController extends Controller
         $sucursal = $this->sucursalService->create($request->validated());
 
         return response()->json([
-            'data'    => $sucursal,
+            'data'    => new SucursalResource($sucursal),
             'message' => 'Sucursal creada correctamente',
             'status'  => 201,
         ], 201);
@@ -54,7 +54,7 @@ class SucursalController extends Controller
         $sucursal = $this->sucursalService->update($id, $request->validated());
 
         return response()->json([
-            'data'    => $sucursal,
+            'data'    => new SucursalResource($sucursal),
             'message' => 'Sucursal actualizada correctamente',
             'status'  => 200,
         ]);

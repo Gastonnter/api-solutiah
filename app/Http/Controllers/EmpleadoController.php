@@ -17,9 +17,8 @@ class EmpleadoController extends Controller
     public function index(): JsonResponse
     {
         $empleados = $this->empleadoService->getAll();
-
         return response()->json([
-            'data'    => $empleados,
+            'data'    => EmpleadoResource::collection($empleados),
             'message' => 'Empleados obtenidos correctamente',
             'status'  => 200,
         ]);

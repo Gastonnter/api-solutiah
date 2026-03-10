@@ -6,7 +6,7 @@ use App\Models\Sucursal;
 
 class SucursalRepository
 {
-    public function getAll(string $search)
+    public function getAll(?string $search = null)
     {
         return Sucursal::when($search, function ($query, $search) {
                 $query->where('nombre', 'like', "%{$search}%")

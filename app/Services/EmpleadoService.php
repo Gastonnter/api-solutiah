@@ -10,25 +10,25 @@ class EmpleadoService
         private EmpleadoRepository $empleadoRepository,
     ) {}
 
-    public function getAll(): array
+    public function getAll()
     {
-        return $this->empleadoRepository->getAll()->toArray();
+        return $this->empleadoRepository->getAll();
     }
 
-    public function getById(int $id): array
+    public function getById(int $id)
     {
-        return $this->empleadoRepository->findById($id)->toArray();
+        return $this->empleadoRepository->findById($id);
     }
 
-    public function create(array $data): array
+    public function create(array $data)
     {
-        return $this->empleadoRepository->create($data)->toArray();
+        return $this->empleadoRepository->create($data);
     }
 
-    public function update(int $id, array $data): array
+    public function update(int $id, array $data)
     {
         $empleado = $this->empleadoRepository->findById($id);
-        return $this->empleadoRepository->update($empleado, $data)->toArray();
+        return $this->empleadoRepository->update($empleado, $data);
     }
 
     public function delete(int $id): void
